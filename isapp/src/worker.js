@@ -54,6 +54,35 @@ function withDiagnosticHeaders(response, routeId, mode) {
   });
 }
 
+function rewriteHtmlAssetPaths(response, prefix) {
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('text/html')) {
+    return response;
+  }
+
+  const prefixAttr = (attrName) => ({
+    element(el) {
+      const val = el.getAttribute(attrName);
+      if (
+        val &&
+        val.startsWith('/') &&
+        !val.startsWith('//') &&
+        val !== prefix &&
+        !val.startsWith(`${prefix}/`)
+      ) {
+        el.setAttribute(attrName, `${prefix}${val}`);
+      }
+    },
+  });
+
+  return new HTMLRewriter()
+    .on('script[src]', prefixAttr('src'))
+    .on('link[href]', prefixAttr('href'))
+    .on('img[src]', prefixAttr('src'))
+    .on('source[src]', prefixAttr('src'))
+    .transform(response);
+}
+
 async function forwardRequest(request, env, route, url) {
   const targetPath = buildTargetPath(
     url.pathname,
@@ -82,7 +111,11 @@ async function forwardRequest(request, env, route, url) {
     }
 
     const res = await serviceBinding.fetch(new Request(targetUrl.toString(), init));
-    return withDiagnosticHeaders(res, route.id, 'service-binding');
+    const processed =
+      route.stripPrefix && route.rewriteHtmlPaths
+        ? rewriteHtmlAssetPaths(res, route.normalizedPrefix)
+        : res;
+    return withDiagnosticHeaders(processed, route.id, 'service-binding');
   }
 
   // 2) Cloudflare Pages (*.pages.dev) 또는 외부 origin HTTP 프록시 처리
@@ -111,7 +144,11 @@ async function forwardRequest(request, env, route, url) {
       upstreamBase,
       url.origin
     );
-    return withDiagnosticHeaders(rewrittenRes, route.id, 'pages-proxy');
+    const processed =
+      route.stripPrefix && route.rewriteHtmlPaths
+        ? rewriteHtmlAssetPaths(rewrittenRes, route.normalizedPrefix)
+        : rewrittenRes;
+    return withDiagnosticHeaders(processed, route.id, 'pages-proxy');
   }
 
   return new Response(
@@ -169,6 +206,12 @@ export default {
     // 2. 하위 앱 라우팅 (Workers Service Binding / Pages HTTP Proxy)
     const matched = matchRoute(url.pathname);
     if (matched) {
+      if (url.pathname === matched.normalizedPrefix) {
+        return Response.redirect(
+          `${url.origin}${matched.normalizedPrefix}/${url.search}`,
+          308
+        );
+      }
       return forwardRequest(request, env, matched, url);
     }
 

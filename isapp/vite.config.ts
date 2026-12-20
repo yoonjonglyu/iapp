@@ -9,6 +9,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        navigateFallbackDenylist: [
+          /^\/api\//,
+          /^\/logos-path(\/|$)/,
+          /^\/mindtower(\/|$)/,
+        ],
+      },
       manifest: {
         id: 'iApp',
         scope: '/',

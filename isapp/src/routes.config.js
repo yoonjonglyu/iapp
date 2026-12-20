@@ -20,7 +20,8 @@ export const SUB_APP_ROUTES = [
     // 대시보드 서비스 바인딩: WORKER_0 -> logos-path
     binding: 'WORKER_0',
     originEnvVar: 'LOGOS_PATH_ORIGIN',
-    stripPrefix: false,
+    stripPrefix: true,
+    rewriteHtmlPaths: true,
   },
   {
     id: 'mindtower',
@@ -28,6 +29,7 @@ export const SUB_APP_ROUTES = [
     // 대시보드 서비스 바인딩: mindtower -> mindtower
     binding: 'mindtower',
     originEnvVar: 'MINDTOWER_ORIGIN',
-    stripPrefix: false,
+    stripPrefix: true,
+    rewriteHtmlPaths: true,
   },
 ];
