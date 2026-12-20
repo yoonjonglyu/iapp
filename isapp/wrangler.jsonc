@@ -1,11 +1,28 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "isapp",
+  "name": "apps",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-08",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
     "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/logos-path",
+      "/logos-path/*",
+      "/mindtower",
+      "/mindtower/*"
+    ]
   },
+  "services": [
+    {
+      "binding": "WORKER_0",
+      "service": "logos-path"
+    },
+    {
+      "binding": "mindtower",
+      "service": "mindtower"
+    }
+  ]
 }
