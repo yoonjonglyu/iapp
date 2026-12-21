@@ -25,6 +25,7 @@ export interface AppItem {
   icon: string;
   iconKey?: AppIconKey;
   iconType?: 'img' | 'emoji' | 'lucide';
+  aiLogoKey?: string;
   uri: string;
   type: 'internal' | 'external' | 'external_link';
   gradient?: string;

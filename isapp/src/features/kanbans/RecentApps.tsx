@@ -165,18 +165,15 @@ const renderRecentIcon = (icon: string) => {
 const RecentApps: React.FC<RecentAppsProps> = ({ openApp }) => {
   const { recentApps } = useRecent();
 
-  const validRecentApps = recentApps.filter(
-    (app) => app.type !== 'external_link'
-  );
   const displayApps =
-    validRecentApps.length > 0 ? validRecentApps : fallbackPresets;
+    recentApps.length > 0 ? recentApps : fallbackPresets;
 
   return (
     <WidgetBox>
       <WidgetHeader>
         <div className="title-group">
           <Clock className="icon" size={13} strokeWidth={1.8} />
-          <span>{validRecentApps.length > 0 ? 'Recent' : 'Pinned'}</span>
+          <span>{recentApps.length > 0 ? 'Recent' : 'Pinned'}</span>
         </div>
         <span className="count-tag">{displayApps.length}</span>
       </WidgetHeader>

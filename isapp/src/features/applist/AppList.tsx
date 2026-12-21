@@ -7,7 +7,7 @@ import {
   Calculator,
   Compass,
   FileText,
-  Github,
+  GitBranch,
   Globe,
   Landmark,
   Layers,
@@ -254,7 +254,7 @@ export const renderLucideIcon = (key?: AppIconKey, size = 18) => {
     case 'wallet':
       return <Wallet {...props} />;
     case 'github':
-      return <Github {...props} />;
+      return <GitBranch {...props} />;
     case 'archive':
       return <Archive {...props} />;
     case 'move-horizontal':
