@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { SearchIcon, SparklesIcon, CloseIcon } from './Icons';
+import { Search, X } from 'lucide-react';
 
 interface HeaderProps {
   searchQuery: string;
@@ -11,75 +11,67 @@ const HeaderWrapper = styled.header`
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 14px 16px 12px 16px;
-  background: rgba(10, 13, 20, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  padding: 20px 20px 14px 20px;
+  background: rgba(11, 12, 15, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border-bottom: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 `;
 
 const TopRow = styled.div`
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 12px;
 `;
 
 const TimeAndDate = styled.div`
   display: flex;
   flex-direction: column;
-  
+  gap: 2px;
+
   .time {
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
     color: var(--text-primary);
   }
 
   .date {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 500;
     color: var(--text-muted);
+    letter-spacing: 0.01em;
   }
 `;
 
-const DynamicIslandPill = styled.div`
-  display: flex;
+const StatusPill = styled.div`
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 7px;
+  padding: 6px 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-full);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s var(--ease-spring);
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-1px);
-  }
 
   .pill-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 8px #10b981;
-    animation: pulse 2s infinite;
+    background: var(--accent-jade);
   }
 
   .pill-text {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--text-secondary);
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.9); }
   }
 `;
 
@@ -89,21 +81,20 @@ const SearchContainer = styled.div<{ $isFocused: boolean }>`
   align-items: center;
   width: 100%;
   height: 40px;
-  padding: 0 12px;
+  padding: 0 13px;
   background: ${({ $isFocused }) =>
-    $isFocused ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.04)'};
+    $isFocused ? 'rgba(255, 255, 255, 0.045)' : 'rgba(255, 255, 255, 0.025)'};
   border: 1px solid
     ${({ $isFocused }) =>
-      $isFocused ? 'rgba(59, 130, 246, 0.5)' : 'var(--glass-border)'};
-  border-radius: var(--radius-lg);
-  box-shadow: ${({ $isFocused }) =>
-    $isFocused ? '0 0 0 3px rgba(59, 130, 246, 0.15)' : 'none'};
-  transition: all 0.25s var(--ease-spring);
+      $isFocused ? 'var(--glass-border-highlight)' : 'var(--glass-border)'};
+  border-radius: var(--radius-md);
+  transition: all 0.2s var(--ease-spring);
 
   .search-icon {
     color: ${({ $isFocused }) =>
-      $isFocused ? 'var(--accent-cyan)' : 'var(--text-muted)'};
-    margin-right: 8px;
+      $isFocused ? 'var(--accent-bronze)' : 'var(--text-muted)'};
+    margin-right: 9px;
+    flex-shrink: 0;
     transition: color 0.2s ease;
   }
 
@@ -112,12 +103,11 @@ const SearchContainer = styled.div<{ $isFocused: boolean }>`
     background: transparent;
     border: none;
     color: var(--text-primary);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 400;
 
     &::placeholder {
       color: var(--text-muted);
-      font-weight: 400;
     }
   }
 
@@ -130,7 +120,7 @@ const SearchContainer = styled.div<{ $isFocused: boolean }>`
     border-radius: 50%;
     &:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
     }
   }
 `;
@@ -168,22 +158,21 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
     <HeaderWrapper>
       <TopRow>
         <TimeAndDate>
-          <span className="time">{currentTime || '09:41'}</span>
-          <span className="date">{currentDate || '10월 9일 목요일'}</span>
+          <span className="time">{currentTime || '09:00'}</span>
+          <span className="date">{currentDate || 'RyuisLabs Launcher'}</span>
         </TimeAndDate>
 
-        <DynamicIslandPill className="pressable">
-          <div className="pill-dot" />
-          <span className="pill-text">IsApp OS</span>
-          <SparklesIcon size={12} color="var(--accent-purple)" />
-        </DynamicIslandPill>
+        <StatusPill>
+          <span className="pill-dot" />
+          <span className="pill-text">IsApp</span>
+        </StatusPill>
       </TopRow>
 
       <SearchContainer $isFocused={isFocused}>
-        <SearchIcon className="search-icon" size={16} />
+        <Search className="search-icon" size={15} strokeWidth={1.8} />
         <input
           type="text"
-          placeholder="앱, 도구 또는 기능 검색..."
+          placeholder="앱, 문서, 도구 검색..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           onFocus={() => setIsFocused(true)}
@@ -194,8 +183,9 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
             className="clear-btn"
             type="button"
             onClick={() => onSearchChange('')}
+            aria-label="검색어 지우기"
           >
-            <CloseIcon size={14} />
+            <X size={14} />
           </button>
         ) : null}
       </SearchContainer>

@@ -5,7 +5,7 @@ import SquareWidget from './SquareWidget';
 
 const Container = styled.div`
   width: 100%;
-  padding: 12px 16px;
+  padding: 16px 20px 6px 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -13,7 +13,13 @@ const Container = styled.div`
 `;
 
 export interface KanbansProps {
-  handleAppClick: (app: { name: string; icon: string; uri: string; type?: string; category?: string }) => void;
+  handleAppClick: (app: {
+    name: string;
+    icon: string;
+    uri: string;
+    type?: string;
+    category?: string;
+  }) => void;
   handleMiniAppClick: (name: string) => void;
 }
 

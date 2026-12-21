@@ -1,34 +1,47 @@
 :root {
-  --bg-primary: #07090e;
-  --bg-secondary: #0f131a;
-  --glass-bg: rgba(18, 23, 33, 0.72);
-  --glass-card: rgba(255, 255, 255, 0.04);
-  --glass-card-hover: rgba(255, 255, 255, 0.08);
-  --glass-card-active: rgba(255, 255, 255, 0.12);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-border-highlight: rgba(255, 255, 255, 0.18);
-  
-  --accent-cyan: #06b6d4;
-  --accent-blue: #3b82f6;
-  --accent-purple: #8b5cf6;
-  --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
-  --accent-glow: rgba(99, 102, 241, 0.25);
+  /* Asharyu Obsidian & Parchment Tokens */
+  --bg-primary: #090a0c;
+  --bg-secondary: #101216;
+  --bg-surface: #14171c;
+  --bg-surface-hover: #1a1e25;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --glass-bg: rgba(14, 16, 20, 0.84);
+  --glass-card: rgba(255, 255, 255, 0.025);
+  --glass-card-hover: rgba(255, 255, 255, 0.05);
+  --glass-card-active: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.075);
+  --glass-border-highlight: rgba(236, 232, 223, 0.22);
+
+  /* High-intent muted accents (Five Elements ink inspired) */
+  --accent-parchment: #efeae0;
+  --accent-bronze: #c8a97e;
+  --accent-jade: #7ea38e;
+  --accent-slate: #94a0b2;
+  --accent-vermilion: #c76b63;
+  --accent-gradient: linear-gradient(135deg, #efeae0 0%, #c8a97e 100%);
+  --accent-glow: rgba(200, 169, 126, 0.14);
+
+  /* Keep legacy var names mapped to refined palette for miniapps compatibility */
+  --accent-cyan: #c8a97e;
+  --accent-blue: #94a0b2;
+  --accent-purple: #c8a97e;
+
+  --text-primary: #f2eee6;
+  --text-secondary: #9c9a93;
+  --text-muted: #696863;
 
   --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-  
-  --radius-2xl: 28px;
-  --radius-xl: 20px;
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
 
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  --shadow-elevation: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --radius-full: 9999px;
+  --radius-2xl: 26px;
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-glass: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-elevation: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -38,7 +51,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   overflow-x: hidden;
@@ -57,18 +71,17 @@ body {
   align-items: flex-start;
   min-height: 100dvh;
   position: relative;
-  background: 
-    radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.15), transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.15), transparent 35%),
-    radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.1), transparent 45%),
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 169, 126, 0.07), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(126, 163, 142, 0.04), transparent 55%),
     var(--bg-primary);
   background-attachment: fixed;
 }
 
-/* Custom Slim Glass Scrollbar */
+/* Minimal Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
@@ -76,13 +89,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(239, 234, 224, 0.14);
   border-radius: 9999px;
-  backdrop-filter: blur(4px);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(239, 234, 224, 0.28);
 }
 
 button {
@@ -96,4 +108,8 @@ button {
 input {
   font-family: inherit;
   outline: none;
+}
+
+a {
+  color: inherit;
 }

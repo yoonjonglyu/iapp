@@ -1,13 +1,26 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import type { AppItem } from '../../apps';
 import {
-  ChatGptLogo,
-  GeminiLogo,
-  ClaudeLogo,
-  GrokLogo,
-  PerplexityLogo,
-} from '../../components/AiLogos';
+  Archive,
+  ArrowUpRight,
+  BookOpen,
+  Calculator,
+  Compass,
+  FileText,
+  Github,
+  Globe,
+  Landmark,
+  Layers,
+  MoveHorizontal,
+  Orbit,
+  Palette,
+  ScrollText,
+  Search,
+  Shield,
+  Wallet,
+  Wrench,
+} from 'lucide-react';
+import type { AppIconKey, AppItem } from '../../apps';
 
 export interface AppListProps {
   apps: AppItem[];
@@ -17,7 +30,7 @@ export interface AppListProps {
 
 const Container = styled.div`
   width: 100%;
-  padding: 8px 16px 24px 16px;
+  padding: 10px 20px 28px 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -26,21 +39,22 @@ const Container = styled.div`
 
 const SectionHeader = styled.div`
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  padding: 0 4px;
+  padding: 0 2px;
 
   h2 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: -0.01em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   span.count {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
-    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
 `;
 
@@ -56,61 +70,74 @@ const CategoryTabs = styled.div`
 `;
 
 const TabButton = styled.button<{ $active: boolean }>`
-  padding: 6px 14px;
+  padding: 6px 13px;
   border-radius: var(--radius-full);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: ${({ $active }) => ($active ? '600' : '500')};
-  color: ${({ $active }) => ($active ? '#fff' : 'var(--text-secondary)')};
+  color: ${({ $active }) => ($active ? '#0d0e11' : 'var(--text-secondary)')};
   background: ${({ $active }) =>
-    $active ? 'var(--accent-gradient)' : 'rgba(255, 255, 255, 0.04)'};
+    $active ? 'var(--accent-parchment)' : 'rgba(255, 255, 255, 0.025)'};
   border: 1px solid
     ${({ $active }) =>
-      $active ? 'transparent' : 'rgba(255, 255, 255, 0.08)'};
-  box-shadow: ${({ $active }) =>
-    $active ? '0 4px 12px rgba(139, 92, 246, 0.3)' : 'none'};
-  transition: all 0.25s var(--ease-spring);
+      $active ? 'var(--accent-parchment)' : 'var(--glass-border)'};
+  transition: all 0.2s var(--ease-spring);
   white-space: nowrap;
 
   &:hover {
-    color: #fff;
-    background: ${({ $active }) =>
-      $active ? 'var(--accent-gradient)' : 'rgba(255, 255, 255, 0.08)'};
+    color: ${({ $active }) => ($active ? '#0d0e11' : 'var(--text-primary)')};
+    border-color: ${({ $active }) =>
+      $active ? 'var(--accent-parchment)' : 'var(--glass-border-highlight)'};
   }
 `;
 
 const AppGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px 12px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 
   @media (max-width: 360px) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
   }
 `;
 
-const AppCard = styled.div`
+const AppCard = styled.button`
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  position: relative;
-  text-align: center;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 14px;
+  min-height: 112px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  transition: all 0.22s var(--ease-spring);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.048);
+    border-color: var(--glass-border-highlight);
+    transform: translateY(-2px);
+  }
 `;
 
-const IconWrapper = styled.div<{ $gradient?: string }>`
-  position: relative;
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
+const CardTop = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+const IconFrame = styled.div`
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: ${({ $gradient }) =>
-    $gradient || 'linear-gradient(135deg, #1f2937, #111827)'};
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 16px -2px rgba(0, 0, 0, 0.35);
-  transition: all 0.25s var(--ease-spring);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--accent-parchment);
   overflow: hidden;
 
   img {
@@ -118,46 +145,63 @@ const IconWrapper = styled.div<{ $gradient?: string }>`
     height: 100%;
     object-fit: cover;
   }
-
-  .emoji {
-    font-size: 2rem;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-  }
-
-  ${AppCard}:hover & {
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 12px 20px -2px rgba(0, 0, 0, 0.45);
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-
-  ${AppCard}:active & {
-    transform: scale(0.93);
-  }
 `;
 
-const Badge = styled.span`
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  background: #ef4444;
-  color: white;
-  font-size: 0.6rem;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 8px;
-  border: 1.5px solid var(--bg-primary);
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+const TagPill = styled.span<{ $highlight?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: ${({ $highlight }) =>
+    $highlight ? 'var(--accent-bronze)' : 'var(--text-muted)'};
+  background: ${({ $highlight }) =>
+    $highlight ? 'rgba(200, 169, 126, 0.1)' : 'rgba(255, 255, 255, 0.03)'};
+  border: 1px solid
+    ${({ $highlight }) =>
+      $highlight ? 'rgba(200, 169, 126, 0.24)' : 'rgba(255, 255, 255, 0.06)'};
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
 `;
 
-const AppLabel = styled.span`
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  max-width: 72px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  letter-spacing: -0.01em;
+const CardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ext-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 `;
 
 const EmptySearch = styled.div`
@@ -165,26 +209,94 @@ const EmptySearch = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 16px;
+  padding: 44px 16px;
   color: var(--text-muted);
-  gap: 8px;
-
-  span.icon {
-    font-size: 2rem;
-  }
+  gap: 10px;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
 
   p {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
   }
 `;
 
 const categories = [
   { id: 'all', label: '전체' },
   { id: 'labs', label: 'RyuisLabs' },
-  { id: 'productivity', label: '생산성' },
-  { id: 'utility', label: '유틸리티' },
-  { id: 'ai', label: 'AI 도구' },
+  { id: 'productivity', label: '몰입 · 생산성' },
+  { id: 'utility', label: '내장 도구' },
+  { id: 'links', label: '링크' },
 ];
+
+export const renderLucideIcon = (key?: AppIconKey, size = 18) => {
+  const props = { size, strokeWidth: 1.6 };
+  switch (key) {
+    case 'tower':
+      return <Layers {...props} />;
+    case 'scroll':
+      return <ScrollText {...props} />;
+    case 'palette':
+      return <Palette {...props} />;
+    case 'landmark':
+      return <Landmark {...props} />;
+    case 'globe':
+      return <Globe {...props} />;
+    case 'compass':
+      return <Compass {...props} />;
+    case 'file-text':
+      return <FileText {...props} />;
+    case 'shield':
+      return <Shield {...props} />;
+    case 'orbit':
+      return <Orbit {...props} />;
+    case 'calculator':
+      return <Calculator {...props} />;
+    case 'wallet':
+      return <Wallet {...props} />;
+    case 'github':
+      return <Github {...props} />;
+    case 'archive':
+      return <Archive {...props} />;
+    case 'move-horizontal':
+      return <MoveHorizontal {...props} />;
+    case 'wrench':
+      return <Wrench {...props} />;
+    default:
+      return <BookOpen {...props} />;
+  }
+};
+
+const inferIconKey = (app: AppItem): AppIconKey | undefined => {
+  if (app.iconKey) return app.iconKey;
+  switch (app.id) {
+    case 'mindtower':
+      return 'tower';
+    case 'logos-path':
+      return 'scroll';
+    case 'asharyu-docs':
+      return 'palette';
+    case 'isa-archive':
+      return 'landmark';
+    case 'ryuislabs-portal':
+      return 'globe';
+    case 'daoxin':
+      return 'compass';
+    case 'memo':
+      return 'file-text';
+    case 'seedvault':
+      return 'shield';
+    case 'ability-gravity':
+      return 'orbit';
+    case 'multicalculator':
+      return 'calculator';
+    case 'financecalculator':
+      return 'wallet';
+    case 'iapp-github':
+      return 'github';
+    default:
+      return undefined;
+  }
+};
 
 const AppList: React.FC<AppListProps> = ({
   apps,
@@ -206,33 +318,18 @@ const AppList: React.FC<AppListProps> = ({
   });
 
   const renderAppIcon = (app: AppItem) => {
-    if (app.iconType === 'ai-logo') {
-      switch (app.aiLogoKey) {
-        case 'chatgpt':
-          return <ChatGptLogo size={32} style={{ color: '#fff' }} />;
-        case 'gemini':
-          return <GeminiLogo size={32} />;
-        case 'claude':
-          return <ClaudeLogo size={32} style={{ color: '#fff' }} />;
-        case 'grok':
-          return <GrokLogo size={28} style={{ color: '#fff' }} />;
-        case 'perplexity':
-          return <PerplexityLogo size={28} style={{ color: '#fff' }} />;
-        default:
-          return <span className="emoji">{app.icon}</span>;
-      }
-    }
-    if (app.iconType === 'img') {
+    if (app.iconType === 'img' && app.icon.startsWith('http')) {
       return <img src={app.icon} alt={app.name} />;
     }
-    return <span className="emoji">{app.icon}</span>;
+    const key = inferIconKey(app);
+    return renderLucideIcon(key, 17);
   };
 
   return (
     <Container>
       <SectionHeader>
-        <h2>앱 런치패드</h2>
-        <span className="count">{filteredApps.length}개의 앱</span>
+        <h2>Directory</h2>
+        <span className="count">{filteredApps.length} items</span>
       </SectionHeader>
 
       {!searchQuery ? (
@@ -252,24 +349,39 @@ const AppList: React.FC<AppListProps> = ({
 
       {filteredApps.length > 0 ? (
         <AppGrid>
-          {filteredApps.map((app) => (
-            <AppCard
-              key={app.id}
-              className="pressable"
-              onClick={() => handleAppClick(app)}
-            >
-              <IconWrapper $gradient={app.gradient}>
-                {renderAppIcon(app)}
-                {app.badge ? <Badge>{app.badge}</Badge> : null}
-              </IconWrapper>
-              <AppLabel>{app.name}</AppLabel>
-            </AppCard>
-          ))}
+          {filteredApps.map((app) => {
+            const highlight = app.badge === 'NEW' || app.badge === 'LIVE';
+            return (
+              <AppCard
+                key={app.id}
+                type="button"
+                className="pressable"
+                onClick={() => handleAppClick(app)}
+              >
+                <CardTop>
+                  <IconFrame>{renderAppIcon(app)}</IconFrame>
+                  {app.badge ? (
+                    <TagPill $highlight={highlight}>{app.badge}</TagPill>
+                  ) : null}
+                </CardTop>
+
+                <CardBody>
+                  <div className="title-row">
+                    <span className="name">{app.name}</span>
+                    {app.type === 'external_link' ? (
+                      <ArrowUpRight className="ext-icon" size={13} />
+                    ) : null}
+                  </div>
+                  <p className="desc">{app.description}</p>
+                </CardBody>
+              </AppCard>
+            );
+          })}
         </AppGrid>
       ) : (
         <EmptySearch>
-          <span className="icon">🔍</span>
-          <p>검색 결과와 일치하는 앱이 없습니다.</p>
+          <Search size={20} strokeWidth={1.5} />
+          <p>일치하는 항목이 없습니다.</p>
         </EmptySearch>
       )}
     </Container>

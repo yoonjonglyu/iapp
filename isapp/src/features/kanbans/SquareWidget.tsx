@@ -1,6 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
-import { ZapIcon } from '../../components/Icons';
+import {
+  Calculator,
+  Layers,
+  ScrollText,
+  Wallet,
+  Zap,
+} from 'lucide-react';
 
 export interface QuickWidgetProps {
   openMiniApp: (name: string) => void;
@@ -16,46 +22,42 @@ export interface QuickWidgetProps {
 const WidgetBox = styled.div`
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 12px;
-  background: var(--glass-card);
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: all 0.3s var(--ease-spring);
-
-  &:hover {
-    border-color: var(--glass-border-highlight);
-    background: var(--glass-card-hover);
-  }
+  border-radius: var(--radius-lg);
 `;
 
 const WidgetHeader = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 11px;
 
   .title-group {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--text-secondary);
   }
 
   .icon {
-    color: var(--accent-purple);
+    color: var(--accent-bronze);
   }
 `;
 
 const Grid = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  flex: 1;
+
+  @media (max-width: 380px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
 
 const QuickActionBtn = styled.button`
@@ -63,27 +65,25 @@ const QuickActionBtn = styled.button`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 8px 4px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 7px;
+  padding: 12px 6px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.065);
   border-radius: var(--radius-md);
+  color: var(--accent-parchment);
   transition: all 0.2s var(--ease-spring);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--glass-border-highlight);
     transform: translateY(-1px);
   }
 
-  .emoji {
-    font-size: 1.25rem;
-  }
-
   .label {
-    font-size: 0.68rem;
-    font-weight: 600;
+    font-size: 0.7rem;
+    font-weight: 500;
     color: var(--text-secondary);
+    white-space: nowrap;
   }
 `;
 
@@ -95,56 +95,62 @@ const SquareWidget: React.FC<QuickWidgetProps> = ({
     <WidgetBox>
       <WidgetHeader>
         <div className="title-group">
-          <ZapIcon className="icon" size={14} />
-          <span>퀵 유틸리티</span>
+          <Zap className="icon" size={13} strokeWidth={1.8} />
+          <span>Quick Launch</span>
         </div>
       </WidgetHeader>
 
       <Grid>
         <QuickActionBtn
-          className="pressable"
-          onClick={() => openMiniApp('multicalculator')}
-        >
-          <span className="emoji">🧮</span>
-          <span className="label">계산기</span>
-        </QuickActionBtn>
-
-        <QuickActionBtn
-          className="pressable"
-          onClick={() => openMiniApp('financecalculator')}
-        >
-          <span className="emoji">💰</span>
-          <span className="label">금융계산</span>
-        </QuickActionBtn>
-
-        <QuickActionBtn
+          type="button"
           className="pressable"
           onClick={() =>
             openExternalApp({
-              name: 'Logos Path',
-              icon: '📜',
-              uri: 'https://app.ryuislabs.com/logos-path',
+              name: 'Mind Tower',
+              icon: 'tower',
+              uri: '/mindtower/',
               type: 'external',
               category: 'labs',
             })
           }
         >
-          <span className="emoji">📜</span>
+          <Layers size={18} strokeWidth={1.6} />
+          <span className="label">Mind Tower</span>
+        </QuickActionBtn>
+
+        <QuickActionBtn
+          type="button"
+          className="pressable"
+          onClick={() =>
+            openExternalApp({
+              name: 'Logos Path',
+              icon: 'scroll',
+              uri: '/logos-path/',
+              type: 'external',
+              category: 'labs',
+            })
+          }
+        >
+          <ScrollText size={18} strokeWidth={1.6} />
           <span className="label">Logos Path</span>
         </QuickActionBtn>
 
         <QuickActionBtn
+          type="button"
           className="pressable"
-          onClick={() =>
-            openExternalApp({
-              name: '스마트 메모',
-              icon: 'https://yoonjonglyu.github.io/memo/assets/apple-touch-icon-60x60.png',
-              uri: 'https://yoonjonglyu.github.io/memo/',
-            })
-          }
+          onClick={() => openMiniApp('multicalculator')}
         >
-          <span className="emoji">📝</span>
-          <span className="label">메모장</span>
+          <Calculator size={18} strokeWidth={1.6} />
+          <span className="label">계산기</span>
+        </QuickActionBtn>
+
+        <QuickActionBtn
+          type="button"
+          className="pressable"
+          onClick={() => openMiniApp('financecalculator')}
+        >
+          <Wallet size={18} strokeWidth={1.6} />
+          <span className="label">금융계산</span>
         </QuickActionBtn>
       </Grid>
     </WidgetBox>

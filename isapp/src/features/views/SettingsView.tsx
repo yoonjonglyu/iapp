@@ -22,20 +22,22 @@ const ProfileCard = styled.div`
   align-items: center;
   gap: 14px;
   padding: 18px;
-  background: var(--glass-card);
+  background: rgba(255, 255, 255, 0.024);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
 
   .avatar {
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
-    background: var(--accent-gradient);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--accent-parchment);
+    color: #0d0e11;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.6rem;
-    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
 
   .meta {
@@ -44,13 +46,14 @@ const ProfileCard = styled.div`
     gap: 3px;
 
     .name {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 600;
       color: var(--text-primary);
+      letter-spacing: -0.01em;
     }
 
     .desc {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
   }
@@ -62,19 +65,19 @@ const SectionGroup = styled.div`
   gap: 8px;
 
   h4 {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     font-weight: 600;
     color: var(--text-muted);
-    padding: 0 4px;
+    padding: 0 2px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
   }
 `;
 
 const MenuList = styled.div`
   display: flex;
   flex-direction: column;
-  background: var(--glass-card);
+  background: rgba(255, 255, 255, 0.024);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -94,14 +97,14 @@ const MenuItem = styled.div`
   .left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     color: var(--text-primary);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 500;
   }
 
   .right {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: var(--text-muted);
     display: flex;
     align-items: center;
@@ -113,18 +116,18 @@ const ActionButton = styled.button`
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #f87171;
-  font-size: 0.85rem;
-  font-weight: 600;
+  color: var(--accent-vermilion);
+  font-size: 0.82rem;
+  font-weight: 500;
   padding: 12px 16px;
   width: 100%;
   border-radius: var(--radius-lg);
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(199, 107, 99, 0.08);
+  border: 1px solid rgba(199, 107, 99, 0.22);
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(239, 68, 68, 0.16);
+    background: rgba(199, 107, 99, 0.14);
   }
 `;
 
@@ -142,34 +145,34 @@ const SettingsView: React.FC = () => {
   return (
     <Container>
       <ProfileCard>
-        <div className="avatar">🚀</div>
+        <div className="avatar">IS</div>
         <div className="meta">
-          <span className="name">IsApp Super Launcher</span>
-          <span className="desc">Version 2.0.0 (Dark Glass Edition)</span>
+          <span className="name">IsApp Launcher</span>
+          <span className="desc">Asharyu Obsidian Edition · RyuisLabs</span>
         </div>
       </ProfileCard>
 
       <SectionGroup>
-        <h4>환경 및 상태</h4>
+        <h4>Environment</h4>
         <MenuList>
           <MenuItem>
             <div className="left">
-              <Moon size={18} color="var(--accent-purple)" />
+              <Moon size={16} strokeWidth={1.7} color="var(--accent-bronze)" />
               <span>디자인 테마</span>
             </div>
             <div className="right">
-              <span>Dark Glass (고정)</span>
+              <span>Asharyu Obsidian</span>
             </div>
           </MenuItem>
 
           <MenuItem>
             <div className="left">
-              <Smartphone size={18} color="var(--accent-cyan)" />
+              <Smartphone size={16} strokeWidth={1.7} color="var(--accent-bronze)" />
               <span>PWA 앱 상태</span>
             </div>
             <div className="right">
-              <CheckCircle size={14} color="#10b981" />
-              <span>설치 준비 완료</span>
+              <CheckCircle size={13} color="var(--accent-jade)" />
+              <span>준비 완료</span>
             </div>
           </MenuItem>
         </MenuList>

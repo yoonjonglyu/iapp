@@ -1,11 +1,25 @@
 import React from 'react';
 import styled from 'styled-components';
+import {
+  Calculator,
+  Clock,
+  Compass,
+  FileText,
+  Layers,
+  ScrollText,
+  Wallet,
+} from 'lucide-react';
 import useRecent from '../../hooks/useRecent';
-import { ClockIcon } from '../../components/Icons';
-
 
 interface RecentAppsProps {
-  openApp: (app: { name: string; icon: string; uri: string; type?: string; id?: string; category?: string }) => void;
+  openApp: (app: {
+    name: string;
+    icon: string;
+    uri: string;
+    type?: string;
+    id?: string;
+    category?: string;
+  }) => void;
 }
 
 const WidgetBox = styled.div`
@@ -13,17 +27,9 @@ const WidgetBox = styled.div`
   flex-direction: column;
   width: 100%;
   padding: 14px 16px;
-  background: var(--glass-card);
+  background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: all 0.3s var(--ease-spring);
-
-  &:hover {
-    border-color: var(--glass-border-highlight);
-    background: var(--glass-card-hover);
-  }
+  border-radius: var(--radius-lg);
 `;
 
 const WidgetHeader = styled.div`
@@ -36,173 +42,156 @@ const WidgetHeader = styled.div`
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--text-secondary);
   }
 
   .icon {
-    color: var(--accent-cyan);
+    color: var(--accent-bronze);
   }
 
   .count-tag {
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.68rem;
+    font-weight: 500;
     color: var(--text-muted);
-    background: rgba(255, 255, 255, 0.05);
-    padding: 2px 8px;
-    border-radius: var(--radius-full);
+    font-variant-numeric: tabular-nums;
   }
 `;
 
 const AppsScroll = styled.div`
   display: flex;
-  gap: 12px;
+  gap: 8px;
   overflow-x: auto;
-  padding-bottom: 4px;
-  scroll-behavior: smooth;
+  padding-bottom: 2px;
 
   &::-webkit-scrollbar {
-    height: 3px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 9999px;
+    display: none;
   }
 `;
 
-const AppItemBtn = styled.button`
-  display: flex;
-  flex-direction: column;
+const AppChip = styled.button`
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-width: 56px;
-  background: transparent;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  transition: all 0.2s var(--ease-spring);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.065);
+    border-color: var(--glass-border-highlight);
+  }
 
   .icon-wrap {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s var(--ease-spring);
-    overflow: hidden;
+    color: var(--accent-bronze);
+    width: 16px;
+    height: 16px;
 
     img {
-      width: 100%;
-      height: 100%;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
       object-fit: cover;
     }
   }
 
-  &:hover .icon-wrap {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.28);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  }
-
   .name {
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     font-weight: 500;
-    color: var(--text-secondary);
-    max-width: 58px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    color: var(--text-primary);
   }
 `;
 
 const fallbackPresets = [
   {
+    name: 'Mind Tower',
+    icon: 'tower',
+    uri: '/mindtower/',
+    type: 'external',
+  },
+  {
     name: 'Logos Path',
-    icon: '📜',
-    uri: 'https://app.ryuislabs.com/logos-path',
-    type: 'external',
-  },
-  {
-    name: 'MemoFlow',
-    icon: 'https://yoonjonglyu.github.io/memo/assets/apple-touch-icon-60x60.png',
-    uri: 'https://yoonjonglyu.github.io/memo/',
-    type: 'external',
-  },
-  {
-    name: 'Daoxin',
-    icon: 'https://yoonjonglyu.github.io/daoxin/pwa-64x64.png',
-    uri: 'https://yoonjonglyu.github.io/daoxin/',
-    type: 'external',
-  },
-  {
-    name: 'Asharyu Docs',
-    icon: '🎨',
-    uri: 'https://docs.ryuislabs.com/',
+    icon: 'scroll',
+    uri: '/logos-path/',
     type: 'external',
   },
   {
     name: '다기능 계산기',
-    icon: '🧮',
+    icon: 'calculator',
     uri: 'multicalculator',
     type: 'internal',
   },
   {
     name: '금융 계산기',
-    icon: '💰',
+    icon: 'wallet',
     uri: 'financecalculator',
     type: 'internal',
   },
 ];
 
-const isExternalLink = (app: { uri: string; type?: string; category?: string }) => {
-  return (
-    app.type === 'external_link' ||
-    app.category === 'ai' ||
-    app.uri.includes('openai.com') ||
-    app.uri.includes('gemini.google.com') ||
-    app.uri.includes('claude.ai') ||
-    app.uri.includes('grok.x.ai') ||
-    app.uri.includes('perplexity.ai')
-  );
-};
-
 const renderRecentIcon = (icon: string) => {
   if (icon.startsWith('http')) {
     return <img src={icon} alt="app icon" />;
   }
-  return <span>{icon}</span>;
+  switch (icon) {
+    case 'tower':
+      return <Layers size={14} strokeWidth={1.7} />;
+    case 'scroll':
+      return <ScrollText size={14} strokeWidth={1.7} />;
+    case 'calculator':
+      return <Calculator size={14} strokeWidth={1.7} />;
+    case 'wallet':
+      return <Wallet size={14} strokeWidth={1.7} />;
+    case 'compass':
+      return <Compass size={14} strokeWidth={1.7} />;
+    case 'file-text':
+      return <FileText size={14} strokeWidth={1.7} />;
+    default:
+      return <Layers size={14} strokeWidth={1.7} />;
+  }
 };
 
 const RecentApps: React.FC<RecentAppsProps> = ({ openApp }) => {
   const { recentApps } = useRecent();
 
-  // 순수 앱/미니앱만 필터링 (외부 웹사이트 링크 제외)
-  const validRecentApps = recentApps.filter((app) => !isExternalLink(app));
-  const displayApps = validRecentApps.length > 0 ? validRecentApps : fallbackPresets;
+  const validRecentApps = recentApps.filter(
+    (app) => app.type !== 'external_link'
+  );
+  const displayApps =
+    validRecentApps.length > 0 ? validRecentApps : fallbackPresets;
 
   return (
     <WidgetBox>
       <WidgetHeader>
         <div className="title-group">
-          <ClockIcon className="icon" size={14} />
-          <span>{validRecentApps.length > 0 ? '최근 실행한 앱' : '추천 바로가기'}</span>
+          <Clock className="icon" size={13} strokeWidth={1.8} />
+          <span>{validRecentApps.length > 0 ? 'Recent' : 'Pinned'}</span>
         </div>
-        <span className="count-tag">{displayApps.length}개</span>
+        <span className="count-tag">{displayApps.length}</span>
       </WidgetHeader>
 
       <AppsScroll>
         {displayApps.map((app, idx) => (
-          <AppItemBtn
+          <AppChip
             key={`${app.name}-${idx}`}
+            type="button"
             className="pressable"
             onClick={() => openApp(app)}
           >
-            <div className="icon-wrap">{renderRecentIcon(app.icon)}</div>
+            <span className="icon-wrap">{renderRecentIcon(app.icon)}</span>
             <span className="name">{app.name}</span>
-          </AppItemBtn>
+          </AppChip>
         ))}
       </AppsScroll>
     </WidgetBox>

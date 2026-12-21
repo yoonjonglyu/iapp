@@ -1,11 +1,30 @@
+export type AppCategory = 'labs' | 'productivity' | 'utility' | 'links';
+
+export type AppIconKey =
+  | 'scroll'
+  | 'tower'
+  | 'palette'
+  | 'landmark'
+  | 'globe'
+  | 'compass'
+  | 'file-text'
+  | 'shield'
+  | 'orbit'
+  | 'calculator'
+  | 'wallet'
+  | 'github'
+  | 'archive'
+  | 'move-horizontal'
+  | 'wrench';
+
 export interface AppItem {
   id: string;
   name: string;
-  category: 'miniapp' | 'productivity' | 'labs' | 'ai' | 'utility';
+  category: AppCategory;
   description: string;
   icon: string;
-  iconType?: 'img' | 'emoji' | 'ai-logo';
-  aiLogoKey?: 'chatgpt' | 'gemini' | 'claude' | 'grok' | 'perplexity';
+  iconKey?: AppIconKey;
+  iconType?: 'img' | 'emoji' | 'lucide';
   uri: string;
   type: 'internal' | 'external' | 'external_link';
   gradient?: string;
@@ -18,16 +37,29 @@ export type AppsProps = AppItem[];
 const apps: AppsProps = [
   // ── [1] RyuisLabs 생태계 (최우선 배치) ──
   {
+    id: 'mindtower',
+    name: 'Mind Tower',
+    category: 'labs',
+    description: '내면의 탑 · 사유와 몰입의 아키텍처',
+    icon: 'tower',
+    iconKey: 'tower',
+    iconType: 'lucide',
+    uri: '/mindtower/',
+    type: 'external',
+    badge: 'NEW',
+    featured: true,
+  },
+  {
     id: 'logos-path',
     name: 'Logos Path',
     category: 'labs',
-    description: '인류의 깊은 지혜 경전과 사유의 길',
-    icon: '📜',
-    iconType: 'emoji',
-    uri: 'https://app.ryuislabs.com/logos-path',
+    description: '인류의 지혜 경전과 사유의 길',
+    icon: 'scroll',
+    iconKey: 'scroll',
+    iconType: 'lucide',
+    uri: '/logos-path/',
     type: 'external',
-    gradient: 'linear-gradient(135deg, #d97706 0%, #78350f 100%)',
-    badge: 'NEW',
+    badge: 'LIVE',
     featured: true,
   },
   {
@@ -126,12 +158,12 @@ const apps: AppsProps = [
     id: 'multicalculator',
     name: '다기능 계산기',
     category: 'utility',
-    description: '일반/공학용 스마트 연산 도구',
-    icon: '🧮',
-    iconType: 'emoji',
+    description: '일반 · 공학용 수식 연산 도구',
+    icon: 'calculator',
+    iconKey: 'calculator',
+    iconType: 'lucide',
     uri: 'multicalculator',
     type: 'internal',
-    gradient: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
     badge: 'CORE',
     featured: true,
   },
@@ -139,81 +171,65 @@ const apps: AppsProps = [
     id: 'financecalculator',
     name: '금융 계산기',
     category: 'utility',
-    description: '적금, 대출, 이자 및 세금 계산',
-    icon: '💰',
-    iconType: 'emoji',
+    description: '적금 · 대출 · 복리 이자 시뮬레이션',
+    icon: 'wallet',
+    iconKey: 'wallet',
+    iconType: 'lucide',
     uri: 'financecalculator',
     type: 'internal',
-    gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-    badge: 'HOT',
+    badge: 'FIN',
     featured: true,
   },
 
-  // ── [4] AI 허브 도구 (AI Tools) ──
+  // ── [4] 아카이브 Work & 외부 링크 ──
   {
-    id: 'chatgpt',
-    name: 'ChatGPT',
-    category: 'ai',
-    description: 'OpenAI 지능형 대화 어시스턴트',
-    icon: 'ChatGPT',
-    iconType: 'ai-logo',
-    aiLogoKey: 'chatgpt',
-    uri: 'https://chat.openai.com/',
+    id: 'jjryuarchive',
+    name: '전주류씨 아카이브',
+    category: 'labs',
+    description: '수곡파 500년 사료 & 21대 디지털 계보도',
+    icon: 'archive',
+    iconKey: 'archive',
+    iconType: 'lucide',
+    uri: 'https://archive.ryuislabs.com/jjryuarchive/',
     type: 'external_link',
-    gradient: 'linear-gradient(135deg, #10a37f 0%, #0d8265 100%)',
-    badge: 'OPENAI',
+    badge: 'ARCHIVE',
+    featured: true,
   },
   {
-    id: 'gemini',
-    name: 'Google Gemini',
-    category: 'ai',
-    description: '구글 멀티모달 최신 생성형 AI',
-    icon: 'Gemini',
-    iconType: 'ai-logo',
-    aiLogoKey: 'gemini',
-    uri: 'https://gemini.google.com/',
+    id: 'custom-swipe',
+    name: 'Custom Swipe',
+    category: 'links',
+    description: '헤드리스 멀티 프레임워크 스와이프 엔진',
+    icon: 'move-horizontal',
+    iconKey: 'move-horizontal',
+    iconType: 'lucide',
+    uri: 'https://archive.ryuislabs.com/work/custom-swipe/',
     type: 'external_link',
-    gradient: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-    badge: 'GOOGLE',
+    badge: 'WORK',
   },
   {
-    id: 'claude',
-    name: 'Claude',
-    category: 'ai',
-    description: 'Anthropic 차세대 추론 AI',
-    icon: 'Claude',
-    iconType: 'ai-logo',
-    aiLogoKey: 'claude',
-    uri: 'https://claude.ai/',
+    id: 'isa-util',
+    name: 'ISA Util',
+    category: 'links',
+    description: '의존성 없는 TypeScript 유틸리티 라이브러리',
+    icon: 'wrench',
+    iconKey: 'wrench',
+    iconType: 'lucide',
+    uri: 'https://archive.ryuislabs.com/work/isa-util/',
     type: 'external_link',
-    gradient: 'linear-gradient(135deg, #d97757 0%, #b25838 100%)',
-    badge: 'ANTHROPIC',
+    badge: 'WORK',
   },
   {
-    id: 'grok',
-    name: 'xAI Grok',
-    category: 'ai',
-    description: 'xAI 실시간 검색 & 유머러스 추론',
-    icon: 'Grok',
-    iconType: 'ai-logo',
-    aiLogoKey: 'grok',
-    uri: 'https://grok.x.ai/',
+    id: 'iapp-github',
+    name: 'IsApp GitHub',
+    category: 'links',
+    description: 'yoonjonglyu/iapp 소스 코드 저장소',
+    icon: 'github',
+    iconKey: 'github',
+    iconType: 'lucide',
+    uri: 'https://github.com/yoonjonglyu/iapp',
     type: 'external_link',
-    gradient: 'linear-gradient(135deg, #09090b 0%, #18181b 100%)',
-    badge: 'xAI',
-  },
-  {
-    id: 'perplexity',
-    name: 'Perplexity',
-    category: 'ai',
-    description: '출처 기반 대화형 AI 검색 엔진',
-    icon: 'Perplexity',
-    iconType: 'ai-logo',
-    aiLogoKey: 'perplexity',
-    uri: 'https://www.perplexity.ai/',
-    type: 'external_link',
-    gradient: 'linear-gradient(135deg, #20808d 0%, #13535c 100%)',
-    badge: 'SEARCH',
+    badge: 'REPO',
   },
 ];
 
