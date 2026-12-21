@@ -15,7 +15,8 @@ export type AppIconKey =
   | 'github'
   | 'archive'
   | 'move-horizontal'
-  | 'wrench';
+  | 'wrench'
+  | 'cpu';
 
 export interface AppItem {
   id: string;
@@ -61,6 +62,19 @@ const apps: AppsProps = [
     uri: '/logos-path/',
     type: 'external',
     badge: 'LIVE',
+    featured: true,
+  },
+  {
+    id: 'ryuis-brain',
+    name: 'Brain',
+    category: 'labs',
+    description: '로컬 퍼스트 Personal AGI (J.A.R.V.I.S.) 런타임',
+    icon: 'cpu',
+    iconKey: 'cpu',
+    iconType: 'lucide',
+    uri: 'https://archive.ryuislabs.com/archive/',
+    type: 'external_link',
+    badge: 'RUNTIME',
     featured: true,
   },
   {

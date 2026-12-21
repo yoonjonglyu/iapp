@@ -6,6 +6,7 @@ import {
   BookOpen,
   Calculator,
   Compass,
+  Cpu,
   FileText,
   GitBranch,
   Globe,
@@ -261,6 +262,8 @@ export const renderLucideIcon = (key?: AppIconKey, size = 18) => {
       return <MoveHorizontal {...props} />;
     case 'wrench':
       return <Wrench {...props} />;
+    case 'cpu':
+      return <Cpu {...props} />;
     default:
       return <BookOpen {...props} />;
   }
