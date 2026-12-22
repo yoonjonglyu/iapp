@@ -163,7 +163,11 @@ const Header: React.FC<HeaderProps> = ({ searchQuery, onSearchChange }) => {
         </TimeAndDate>
 
         <StatusPill>
-          <span className="pill-dot" />
+          <img
+            src="/favicon.svg"
+            alt=""
+            style={{ width: 15, height: 15, borderRadius: 4, display: 'block' }}
+          />
           <span className="pill-text">IsApp</span>
         </StatusPill>
       </TopRow>

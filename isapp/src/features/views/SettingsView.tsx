@@ -145,7 +145,11 @@ const SettingsView: React.FC = () => {
   return (
     <Container>
       <ProfileCard>
-        <div className="avatar">IS</div>
+        <img
+          src="/favicon.svg"
+          alt="IsApp"
+          style={{ width: 46, height: 46, borderRadius: 12, flexShrink: 0 }}
+        />
         <div className="meta">
           <span className="name">IsApp Launcher</span>
           <span className="desc">Asharyu Obsidian Edition · RyuisLabs</span>
